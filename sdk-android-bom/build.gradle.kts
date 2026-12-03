@@ -15,6 +15,7 @@ dependencies {
         api(projects.components)
         api(projects.foundation)
         api(projects.checkout)
+        api(projects.googlePay)
     }
 }
 

@@ -20,6 +20,11 @@ internal val SampleFeaturesNavigationList: List<SampleFeature> = listOf(
         destination = SampleDestination.Checkout,
         isEnabled = true,
     ),
+    SampleFeature(
+        title = R.string.google_pay_feature_title,
+        description = R.string.google_pay_feature_description,
+        destination = SampleDestination.GooglePay,
+    ),
 )
 
 internal data class SampleFeature(
