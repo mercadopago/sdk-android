@@ -27,4 +27,7 @@ enum class NativeErrorOperation(
     CARD_FORM_CANCELLATION("card_form_cancellation", NativeErrorModule.CHECKOUT, null),
     INSTALLMENTS_CANCELLATION("installments_cancellation", NativeErrorModule.CHECKOUT, null),
     ORDER_SUBMISSION("order_submission", NativeErrorModule.CHECKOUT, "orders"),
+    GOOGLE_PAY_AVAILABILITY("google_pay_availability", NativeErrorModule.GOOGLE_PAY, null),
+    GOOGLE_PAY_SHEET("google_pay_sheet", NativeErrorModule.GOOGLE_PAY, null),
+    GOOGLE_PAY_TOKENIZATION("google_pay_tokenization", NativeErrorModule.GOOGLE_PAY, "googlepay_tokenize"),
 }
