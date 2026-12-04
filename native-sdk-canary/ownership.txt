@@ -1,1 +1,1 @@
-Temporary fixture for testing CODEOWNERS review.
+Temporary fixture for checking that GitHub counts a CODEOWNERS approval.
