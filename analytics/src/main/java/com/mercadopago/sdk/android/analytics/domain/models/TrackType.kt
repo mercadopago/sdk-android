@@ -14,5 +14,10 @@ enum class TrackType {
     /**
      * Indicates that's this track is a event type
      */
-    EVENT
+    EVENT,
+
+    /**
+     * Indicates that's this track is a component shown within a screen, such as a button or a modal
+     */
+    SHOW,
 }
