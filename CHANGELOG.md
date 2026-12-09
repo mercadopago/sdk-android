@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## Unreleased
 
+### Added
+- `core-methods` depends on the KMP sdk-core (`com.mercadopago.sdk:core-android` and `featureflags-android`), both from the version catalog. `MercadoPagoCore` is provided internally through Koin (`MercadoPagoCoreProvider`) and recreated when the public key changes. No flow uses it yet and the public API does not change. For local development before the sdk-core is published, `MP_CORE_FROM_MAVEN_LOCAL=true` resolves only the `com.mercadopago.sdk` group from `mavenLocal`
+- `core-methods` feature flags provider (internal) over the sdk-core `:featureflags`: catalog `SdkFeatureFlag` with `sdk_core_methods` (default `false`), prefetch of the catalog when `CoreMethods` is created, session value on read, default value on any failure, and a new client when the public key changes. No public API change
+- `core-methods` reads `payment_methods` through the KMP sdk-core when the `sdk_core_methods` flag is on: mapper of `PaymentMethod` with the fields the SDKs read (`issuer.id`, `additionalInfoNeeded`, card rules), and the choice in `CoreMethodsRepositoryImpl`. With the flag on, the core rules apply (BIN of 6 to 8 digits). No public API change
+- `core-methods` reads `identification_types` through the KMP sdk-core when the `sdk_core_methods` flag is on: core data source (internal), mappers of `IdentificationType` and of the core errors to `ResultError` (same codes and messages as the legacy path), and the choice in `CoreMethodsRepositoryImpl`. With the flag off, or without a core instance, the legacy path answers. No public API change
+- `core-methods` consumer rules add `-dontwarn org.slf4j.impl.StaticLoggerBinder`: Ktor, used by the sdk-core, depends on `slf4j-api`, and without the rule R8 fails integrator release builds with minify
+
 ### Changed
 - `core-methods` and `checkout` bumped to `1.0.3` — consumer R8 rules fix (see Fixed below); `components` bumped to `1.0.3` (depends on `core-methods`) to keep published dependency versions consistent; `mp-extended` `1.0.3` and `sdk-android-bom` `1.0.3` are still unpublished and will ship pointing at these versions
 
