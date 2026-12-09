@@ -20,3 +20,8 @@
 # VendorSpecificAttributes / VendorId. Keep the whole domain package so integrators that use core-methods
 # (or checkout) without mp-extended also send the fingerprint with its original field names.
 -keep class com.mercadolibre.android.device.sdk.domain.** { *; }
+
+# The KMP sdk-core uses Ktor, which depends on slf4j-api. slf4j-api 1.7 looks up an optional binding
+# (org.slf4j.impl.StaticLoggerBinder) that the SDK does not ship, so without a binding Ktor logs nowhere (NOP).
+# Without this rule, R8 fails integrator release builds with "Missing class org.slf4j.impl.StaticLoggerBinder".
+-dontwarn org.slf4j.impl.StaticLoggerBinder

@@ -95,6 +95,7 @@ dependencies {
     implementation(libs.material)
     api(libs.androidx.datastore)
     api(libs.device.sdk)
+    implementation(libs.mercadopago.featureflags)
 
     testImplementation(libs.junit)
     testImplementation(libs.koin.test)

@@ -122,6 +122,7 @@ dependencies {
     kspDebug(libs.showkase.processor)
     implementation(libs.androidx.annotation)
     implementation(libs.device.sdk)
+    implementation(libs.mercadopago.core)
 
     androidTestImplementation(libs.androidx.compose.test)
     debugImplementation(libs.androidx.compose.test.manifest)

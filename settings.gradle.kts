@@ -17,6 +17,10 @@ private fun readSecret(name: String): String? {
 
 val furyMavenRepoUrl: String? = readSecret("FURY_MAVEN_REPO_URL")
 
+// Development before the sdk-core is published: with MP_CORE_FROM_MAVEN_LOCAL=true, the core artifacts
+// (com.mercadopago.sdk) come from mavenLocal. Off by default, and no other dependency comes from there.
+val useMercadoPagoCoreFromMavenLocal: Boolean = readSecret("MP_CORE_FROM_MAVEN_LOCAL")?.toBoolean() == true
+
 pluginManagement {
     repositories {
         google {
@@ -37,6 +41,11 @@ pluginManagement {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        if (useMercadoPagoCoreFromMavenLocal) {
+            mavenLocal {
+                content { includeGroup("com.mercadopago.sdk") }
+            }
+        }
         google()
         mavenCentral()
         if (furyMavenRepoUrl != null) {
