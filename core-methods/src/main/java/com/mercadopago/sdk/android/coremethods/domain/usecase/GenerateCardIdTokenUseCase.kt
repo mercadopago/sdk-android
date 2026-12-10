@@ -73,6 +73,7 @@ internal class GenerateCardIdTokenUseCase(
                 device = DeviceSDK.getInstance()?.info,
                 session = sessionIdProvider.getSessionId(),
                 sdkVersion = BuildConfig.SdkVersion,
+                securityCodeLength = securityCode?.let { securityCodeLengthProvider.getExpectedLength() },
             ),
         )
     }

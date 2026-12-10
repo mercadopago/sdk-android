@@ -21,7 +21,11 @@ import kotlin.test.Test
 
 internal class CoreMethodsRepositoryTest {
     private val dataSource: CoreMethodsRemoteDataSource = mockk()
-    private val repository = CoreMethodsRepositoryImpl(dataSource)
+    private val repository = CoreMethodsRepositoryImpl(
+        dataSource = dataSource,
+        coreMethodsCoreDataSource = mockk(),
+        featureFlagRepository = mockk { coEvery { isActive(any()) } returns false },
+    )
 
     @Test
     fun `test generateCardToken returns Success`() =

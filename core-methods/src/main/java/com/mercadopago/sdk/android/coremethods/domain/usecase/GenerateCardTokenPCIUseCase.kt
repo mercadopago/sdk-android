@@ -81,6 +81,7 @@ internal class GenerateCardTokenPCIUseCase(
                 device = DeviceSDK.getInstance()?.info,
                 session = sessionIdProvider.getSessionId(),
                 sdkVersion = BuildConfig.SdkVersion,
+                securityCodeLength = securityCodeLength,
             ),
         )
     }
