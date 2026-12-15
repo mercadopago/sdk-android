@@ -4,6 +4,7 @@ import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayRequest
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayMerchant
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
 import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
@@ -28,7 +29,7 @@ internal class MercadoPagoGooglePayTest {
     fun `when the environment is sandbox Then prepare sends the test status without merchant`() {
         MercadoPagoGooglePay(MPGooglePayEnvironment.Sandbox()) { facade }.prepare(type, callback)
 
-        verify { facade.prepare(GooglePayRequest(type, null, "APRO"), callback) }
+        verify { facade.prepare(GooglePayRequest(type, null, MPGooglePayTestStatus.APPROVED), callback) }
     }
 
     @Test

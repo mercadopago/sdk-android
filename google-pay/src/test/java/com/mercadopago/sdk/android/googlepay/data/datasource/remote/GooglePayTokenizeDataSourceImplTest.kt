@@ -6,6 +6,7 @@ import com.mercadopago.sdk.android.googlepay.data.remote.aTokenizeResponse
 import com.mercadopago.sdk.android.googlepay.data.remote.request.GooglePayTokenizeRequest
 import com.mercadopago.sdk.android.googlepay.data.remote.service.GooglePayTokenizeService
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayTokenizeParams
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import io.mockk.coEvery
 import io.mockk.mockk
 import io.mockk.slot
@@ -33,7 +34,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
     ) = GooglePayTokenizeDataSourceImpl(service = service, device = { device }, newId = newId)
 
     private fun params(
-        testStatus: String? = null,
+        testStatus: MPGooglePayTestStatus? = null,
     ) = GooglePayTokenizeParams(
         payload = PAYLOAD,
         siteId = SITE_ID,
@@ -62,7 +63,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
                 service.tokenize(capture(body), match { it["X-Test-Status"] == "APRO" })
             } returns aTokenizeResponse()
 
-            dataSource().tokenize(params(testStatus = "APRO"))
+            dataSource().tokenize(params(testStatus = MPGooglePayTestStatus.APPROVED))
 
             assertEquals("googlepay", body.captured.paymentMethod.type)
             assertEquals(PAYLOAD, body.captured.paymentMethod.paymentData)

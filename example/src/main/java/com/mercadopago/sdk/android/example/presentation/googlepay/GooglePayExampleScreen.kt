@@ -22,12 +22,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mercadopago.sdk.android.example.R
 import com.mercadopago.sdk.android.example.presentation.theme.MercadoPagoSampleTheme
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
 import com.mercadopago.sdk.android.googlepay.googlePay
 import com.mercadopago.sdk.android.googlepay.presentation.button.MPGooglePayButton
-import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
-import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
 
 @Composable

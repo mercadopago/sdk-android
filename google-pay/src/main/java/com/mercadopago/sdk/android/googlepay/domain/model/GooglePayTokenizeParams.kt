@@ -4,5 +4,5 @@ internal data class GooglePayTokenizeParams(
     val payload: String,
     val siteId: String,
     val publicKey: String,
-    val testStatus: String?,
+    val testStatus: MPGooglePayTestStatus?,
 )

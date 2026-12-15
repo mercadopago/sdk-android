@@ -14,5 +14,5 @@ internal fun GooglePayTokenizeParams.tokenizeHeaders(
         put(REQUEST_ID_HEADER, requestId)
         put(CALLER_SITE_ID_HEADER, siteId)
         put(PUBLIC_KEY_HEADER, publicKey)
-        testStatus?.let { put(TEST_STATUS_HEADER, it) }
+        testStatus?.let { put(TEST_STATUS_HEADER, it.code) }
     }

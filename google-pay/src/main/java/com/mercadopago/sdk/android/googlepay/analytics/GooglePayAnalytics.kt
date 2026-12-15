@@ -33,7 +33,7 @@ internal fun metricGooglePayInitialize(
         environment = environment.trackValue(),
         hasMerchantId = !request.merchant?.id.isNullOrBlank(),
         hasMerchantName = !request.merchant?.name.isNullOrBlank(),
-        hasTestStatus = !request.testStatus.isNullOrBlank(),
+        hasTestStatus = request.testStatus != null,
         developerMode = developerMode,
     ),
 )

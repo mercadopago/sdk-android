@@ -6,6 +6,7 @@ import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayTokenizeParam
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayTokenizeResult
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayError
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayToken
 import com.mercadopago.sdk.android.googlepay.domain.repository.GooglePayTokenizeRepository
 
@@ -17,13 +18,13 @@ internal class TokenizeGooglePayUseCase(
         environment: GooglePayEnvironment,
         siteId: String,
         publicKey: String,
-        testStatus: String?,
+        testStatus: MPGooglePayTestStatus?,
     ): MPGooglePayResult {
         val params = GooglePayTokenizeParams(
             payload = paymentData.payload,
             siteId = siteId,
             publicKey = publicKey,
-            testStatus = testStatus?.takeIf { environment == GooglePayEnvironment.TEST && it.isNotBlank() },
+            testStatus = testStatus?.takeIf { environment == GooglePayEnvironment.TEST },
         )
         return when (val result = repository.tokenize(params)) {
             is GooglePayTokenizeResult.Tokenized -> MPGooglePayResult.Success(

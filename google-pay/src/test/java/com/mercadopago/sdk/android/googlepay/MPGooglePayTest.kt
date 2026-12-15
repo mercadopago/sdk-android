@@ -13,6 +13,7 @@ import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayCardType
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayError
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayErrorCode
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayToken
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
@@ -44,7 +45,7 @@ internal class MPGooglePayTest {
     fun setUp() {
         coEvery { availability(GooglePayEnvironment.TEST) } returns GooglePayAvailability.Available(networks)
         coEvery {
-            tokenize(any(), GooglePayEnvironment.TEST, "MLB", any(), "APRO")
+            tokenize(any(), GooglePayEnvironment.TEST, "MLB", any(), MPGooglePayTestStatus.APPROVED)
         } returns MPGooglePayResult.Success(token)
     }
 
@@ -59,7 +60,11 @@ internal class MPGooglePayTest {
 
     private fun request(
         totalPrice: String = "100.00",
-    ) = GooglePayRequest(MPGooglePayType.Token(MPGooglePayTransaction(totalPrice)), null, "APRO")
+    ) = GooglePayRequest(
+        MPGooglePayType.Token(MPGooglePayTransaction(totalPrice)),
+        null,
+        MPGooglePayTestStatus.APPROVED,
+    )
 
     private fun error(
         code: MPGooglePayErrorCode,

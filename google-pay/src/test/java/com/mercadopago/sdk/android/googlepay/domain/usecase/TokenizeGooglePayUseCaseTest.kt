@@ -8,6 +8,7 @@ import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayTokenizeResul
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayCardType
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayErrorCode
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayToken
 import com.mercadopago.sdk.android.googlepay.domain.repository.GooglePayTokenizeRepository
 import io.mockk.coEvery
@@ -66,27 +67,32 @@ internal class TokenizeGooglePayUseCaseTest {
 
     @Test
     fun `when the environment is test Then the test status is sent`() = runTest {
-        useCase(paymentData, GooglePayEnvironment.TEST, SITE_ID, PUBLIC_KEY, testStatus = "approved")
+        useCase(
+            paymentData,
+            GooglePayEnvironment.TEST,
+            SITE_ID,
+            PUBLIC_KEY,
+            testStatus = MPGooglePayTestStatus.APPROVED,
+        )
 
-        coVerify { repository.tokenize(params("approved")) }
+        coVerify { repository.tokenize(params(MPGooglePayTestStatus.APPROVED)) }
     }
 
     @Test
     fun `when the environment is production Then the test status is not sent`() = runTest {
-        useCase(paymentData, GooglePayEnvironment.PRODUCTION, SITE_ID, PUBLIC_KEY, testStatus = "approved")
-
-        coVerify { repository.tokenize(params(null)) }
-    }
-
-    @Test
-    fun `when the test status is blank Then it is not sent`() = runTest {
-        useCase(paymentData, GooglePayEnvironment.TEST, SITE_ID, PUBLIC_KEY, testStatus = " ")
+        useCase(
+            paymentData,
+            GooglePayEnvironment.PRODUCTION,
+            SITE_ID,
+            PUBLIC_KEY,
+            testStatus = MPGooglePayTestStatus.APPROVED,
+        )
 
         coVerify { repository.tokenize(params(null)) }
     }
 
     private fun params(
-        testStatus: String?,
+        testStatus: MPGooglePayTestStatus?,
     ) = GooglePayTokenizeParams(
         payload = PAYLOAD,
         siteId = SITE_ID,

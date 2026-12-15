@@ -16,13 +16,10 @@ sealed interface MPGooglePayEnvironment {
     /**
      * Simulated payments. Requires a `TEST-` public key.
      *
-     * @property testStatus result simulated by Google. Default: [TEST_STATUS_APPROVED].
+     * @property testStatus result simulated by the payment, sent in the `X-Test-Status` header. Default:
+     * [MPGooglePayTestStatus.APPROVED].
      */
-    data class Sandbox(val testStatus: String = TEST_STATUS_APPROVED) : MPGooglePayEnvironment {
-        /** Simulated results accepted by [testStatus]. */
-        companion object {
-            /** Simulated result of an approved payment. */
-            const val TEST_STATUS_APPROVED = "APRO"
-        }
-    }
+    data class Sandbox(
+        val testStatus: MPGooglePayTestStatus = MPGooglePayTestStatus.APPROVED,
+    ) : MPGooglePayEnvironment
 }

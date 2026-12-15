@@ -7,6 +7,7 @@ import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayEnvironment
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayPurchase
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayRequest
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayMerchant
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
 import org.junit.Assert.assertEquals
@@ -19,7 +20,7 @@ internal class GooglePayAnalyticsTest {
     private val request = GooglePayRequest(
         type = MPGooglePayType.Token(MPGooglePayTransaction("150.00", currencyCode = "BRL")),
         merchant = MPGooglePayMerchant(id = "BCR2DN4T12345678", name = " "),
-        testStatus = "APRO",
+        testStatus = MPGooglePayTestStatus.APPROVED,
     )
     private val purchase = GooglePayPurchase(
         totalPrice = "150.00",

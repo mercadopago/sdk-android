@@ -1,12 +1,13 @@
 package com.mercadopago.sdk.android.googlepay.data.remote.extensions
 
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayTokenizeParams
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 internal class GooglePayTokenizeParamsExtensionsTest {
     private fun params(
-        testStatus: String?,
+        testStatus: MPGooglePayTestStatus?,
     ) = GooglePayTokenizeParams(
         payload = "payload",
         siteId = "MLB",
@@ -23,7 +24,7 @@ internal class GooglePayTokenizeParamsExtensionsTest {
                 "X-Public-Key" to "TEST-public-key",
                 "X-Test-Status" to "APRO",
             ),
-            params(testStatus = "APRO").tokenizeHeaders(requestId = "REQUEST-ID"),
+            params(testStatus = MPGooglePayTestStatus.APPROVED).tokenizeHeaders(requestId = "REQUEST-ID"),
         )
     }
 
