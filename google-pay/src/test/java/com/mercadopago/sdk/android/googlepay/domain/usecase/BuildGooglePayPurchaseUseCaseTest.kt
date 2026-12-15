@@ -113,16 +113,19 @@ internal class BuildGooglePayPurchaseUseCaseTest {
     }
 
     @Test
-    fun `when production has no merchant Then the configuration is invalid`() {
-        assertInvalid("merchant is required with a production public key", build(merchant = null))
-    }
-
-    @Test
     fun `when production has no valid merchant id Then the configuration is invalid`() {
         val message = "merchant id must have 12 to 18 characters with a production public key"
         assertInvalid(message, build(merchant = MPGooglePayMerchant(" ", MERCHANT_NAME)))
         assertInvalid(message, build(merchant = MPGooglePayMerchant("SHORT", MERCHANT_NAME)))
         assertInvalid(message, build(merchant = MPGooglePayMerchant("A".repeat(19), MERCHANT_NAME)))
+    }
+
+    @Test
+    fun `when sandbox comes with a production public key Then the configuration is invalid`() {
+        assertInvalid(
+            "You are running the Sandbox environment with a production public key, check your configuration",
+            build(merchant = null),
+        )
     }
 
     @Test
@@ -138,18 +141,16 @@ internal class BuildGooglePayPurchaseUseCaseTest {
         val result = build(merchant = null, environment = GooglePayEnvironment.TEST)
 
         val purchase = (result as GooglePayPurchaseResult.Valid).purchase
-
         assertEquals(null, purchase.merchantId)
         assertEquals(null, purchase.merchantName)
     }
 
     @Test
-    fun `when the environment is test Then blank merchant values are dropped`() {
-        val result = build(merchant = MPGooglePayMerchant(" ", ""), environment = GooglePayEnvironment.TEST)
-
-        val purchase = (result as GooglePayPurchaseResult.Valid).purchase
-        assertEquals(null, purchase.merchantId)
-        assertEquals(null, purchase.merchantName)
+    fun `when a merchant comes with a test public key Then the configuration is invalid`() {
+        assertInvalid(
+            "Production requires a production public key",
+            build(environment = GooglePayEnvironment.TEST),
+        )
     }
 
     private companion object {

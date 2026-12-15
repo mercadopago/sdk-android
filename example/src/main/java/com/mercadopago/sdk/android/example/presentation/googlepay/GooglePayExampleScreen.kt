@@ -22,12 +22,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mercadopago.sdk.android.example.R
 import com.mercadopago.sdk.android.example.presentation.theme.MercadoPagoSampleTheme
-import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayMerchant
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
-import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
 import com.mercadopago.sdk.android.googlepay.googlePay
 import com.mercadopago.sdk.android.googlepay.presentation.button.MPGooglePayButton
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
 
 @Composable
@@ -35,9 +35,6 @@ internal fun GooglePayExampleScreen(
     modifier: Modifier = Modifier,
 ) {
     var totalPrice by remember { mutableStateOf("100.00") }
-    var merchantId by remember { mutableStateOf("") }
-    var merchantName by remember { mutableStateOf("") }
-    var testStatus by remember { mutableStateOf("APRO") }
     val results = remember { mutableStateListOf<String>() }
 
     Column(
@@ -47,20 +44,15 @@ internal fun GooglePayExampleScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         GooglePayField(R.string.google_pay_total_price, totalPrice) { totalPrice = it }
-        GooglePayField(R.string.google_pay_merchant_id, merchantId) { merchantId = it }
-        GooglePayField(R.string.google_pay_merchant_name, merchantName) { merchantName = it }
-        GooglePayField(R.string.google_pay_test_status, testStatus) { testStatus = it }
         Button(
             modifier = Modifier.fillMaxWidth(),
             onClick = {
                 results.clear()
-                MercadoPagoSDK.googlePay(
-                    type = MPGooglePayType.Token(MPGooglePayTransaction(totalPrice = totalPrice)),
-                    merchant = MPGooglePayMerchant(id = merchantId, name = merchantName)
-                        .takeIf { merchantId.isNotBlank() || merchantName.isNotBlank() },
-                ).setTestStatus(testStatus.ifBlank { null })
+                MercadoPagoSDK.googlePay(environment = MPGooglePayEnvironment.Sandbox())
                     .build()
-                    .prepare { result -> results.add(0, result.describe()) }
+                    .prepare(MPGooglePayType.Token(MPGooglePayTransaction(totalPrice = totalPrice))) { result ->
+                        results.add(0, result.describe())
+                    }
             },
         ) {
             Text(stringResource(R.string.google_pay_prepare))

@@ -1,6 +1,7 @@
 package com.mercadopago.sdk.android.googlepay
 
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayRequest
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayMerchant
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
@@ -13,39 +14,29 @@ import org.junit.Test
 
 internal class MercadoPagoGooglePayTest {
     private val type = MPGooglePayType.Token(MPGooglePayTransaction(totalPrice = "100.00"))
-    private val merchant = MPGooglePayMerchant(id = "BCR2DN4T12345678", name = "Loja")
+    private val facade = mockk<MPGooglePay>(relaxed = true)
+    private val callback: (MPGooglePayResult) -> Unit = {}
 
     @Test
-    fun `when only the type is informed Then merchant data and test status are empty`() {
-        val googlePay = MercadoPagoSDK.googlePay(type).build()
+    fun `when the builder is built Then it keeps the environment`() {
+        val environment = MPGooglePayEnvironment.Sandbox()
 
-        assertEquals(GooglePayRequest(type, null, null), googlePay.request)
+        assertEquals(environment, MercadoPagoSDK.googlePay(environment).build().environment)
     }
 
     @Test
-    fun `when merchant data and test status are informed Then the request carries them`() {
-        val googlePay = MercadoPagoSDK.googlePay(type, merchant)
-            .setTestStatus("APRO")
-            .build()
+    fun `when the environment is sandbox Then prepare sends the test status without merchant`() {
+        MercadoPagoGooglePay(MPGooglePayEnvironment.Sandbox()) { facade }.prepare(type, callback)
 
-        assertEquals(GooglePayRequest(type, merchant, "APRO"), googlePay.request)
+        verify { facade.prepare(GooglePayRequest(type, null, "APRO"), callback) }
     }
 
     @Test
-    fun `when the test status is cleared Then it is not sent`() {
-        val googlePay = MercadoPagoGooglePay.Builder(type).setTestStatus("APRO").setTestStatus(null).build()
+    fun `when the environment is production Then prepare sends the merchant without test status`() {
+        val merchant = MPGooglePayMerchant("BCR2DN4T12345678", "Loja")
 
-        assertEquals(null, googlePay.request.testStatus)
-    }
+        MercadoPagoGooglePay(MPGooglePayEnvironment.Production(merchant)) { facade }.prepare(type, callback)
 
-    @Test
-    fun `when prepare is called Then the request and the callback go to the Google Pay facade`() {
-        val facade = mockk<MPGooglePay>(relaxed = true)
-        val request = GooglePayRequest(type, null, null)
-        val callback: (MPGooglePayResult) -> Unit = {}
-
-        MercadoPagoGooglePay(request) { facade }.prepare(callback)
-
-        verify { facade.prepare(request, callback) }
+        verify { facade.prepare(GooglePayRequest(type, merchant, null), callback) }
     }
 }

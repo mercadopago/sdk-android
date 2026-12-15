@@ -1,8 +1,8 @@
 package com.mercadopago.sdk.android.googlepay
 
 import com.mercadopago.sdk.android.googlepay.domain.model.GooglePayRequest
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayErrorCode
-import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayMerchant
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
 import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
@@ -15,9 +15,9 @@ import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
  * cancelled.
  *
  * ```kotlin
- * MercadoPagoSDK.googlePay(MPGooglePayType.Token(MPGooglePayTransaction(totalPrice = "100.00")))
+ * MercadoPagoSDK.googlePay(MPGooglePayEnvironment.Sandbox())
  *     .build()
- *     .prepare { result ->
+ *     .prepare(MPGooglePayType.Token(MPGooglePayTransaction(totalPrice = "100.00"))) { result ->
  *         when (result) {
  *             MPGooglePayResult.Ready -> showButton()
  *             is MPGooglePayResult.Success -> sendToBackend(result.token)
@@ -28,7 +28,7 @@ import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
  * ```
  */
 class MercadoPagoGooglePay internal constructor(
-    internal val request: GooglePayRequest,
+    internal val environment: MPGooglePayEnvironment,
     private val googlePay: () -> MPGooglePay,
 ) {
     /**
@@ -39,45 +39,38 @@ class MercadoPagoGooglePay internal constructor(
      * the end of the payment. A new call cancels the previous check; while a payment is in progress, it runs after
      * the payment result is delivered to the screen that started it.
      *
+     * @param type payment mode with the purchase data: [MPGooglePayType.Token].
      * @param callback always called on the main thread. Receives [MPGooglePayResult.Ready] or an
      * [MPGooglePayResult.Error] of type `UNAVAILABLE` (for example [MPGooglePayErrorCode.SDK_NOT_INITIALIZED] or
      * [MPGooglePayErrorCode.INVALID_CONFIGURATION]), and after the button click the payment result.
      */
     fun prepare(
+        type: MPGooglePayType,
         callback: (MPGooglePayResult) -> Unit,
     ) {
-        googlePay().prepare(request, callback)
+        googlePay().prepare(
+            GooglePayRequest(
+                type = type,
+                merchant = (environment as? MPGooglePayEnvironment.Production)?.merchant,
+                testStatus = (environment as? MPGooglePayEnvironment.Sandbox)?.testStatus,
+            ),
+            callback,
+        )
     }
 
     /**
      * Builder of [MercadoPagoGooglePay].
      *
-     * @param type payment mode.
-     * @param merchant merchant data. Required with a production public key, optional with a `TEST-` key.
+     * @param environment [MPGooglePayEnvironment.Sandbox] with a `TEST-` public key, or
+     * [MPGooglePayEnvironment.Production] with the merchant and a production public key.
      */
     class Builder(
-        private val type: MPGooglePayType,
-        private val merchant: MPGooglePayMerchant? = null,
+        private val environment: MPGooglePayEnvironment,
     ) {
-        private var testStatus: String? = null
-
-        /**
-         * Simulates the payment result with a `TEST-` public key. Ignored with a production key.
-         *
-         * @param value one of `APRO`, `OTHE`, `CONT`, `CALL`, `FUND`, `SECU`, `EXPI`, `FORM`, or `null`.
-         */
-        fun setTestStatus(
-            value: String?,
-        ): Builder = apply { testStatus = value }
-
         /** Builds the [MercadoPagoGooglePay] of the screen. */
         fun build(): MercadoPagoGooglePay =
             MercadoPagoGooglePay(
-                request = GooglePayRequest(
-                    type = type,
-                    merchant = merchant,
-                    testStatus = testStatus,
-                ),
+                environment = environment,
                 googlePay = MPGooglePay::getInstance,
             )
     }
@@ -86,10 +79,9 @@ class MercadoPagoGooglePay internal constructor(
 /**
  * Starts the Google Pay of a payment screen.
  *
- * @param type payment mode: [MPGooglePayType.Token].
- * @param merchant merchant data. Required with a production public key, optional with a `TEST-` key.
+ * @param environment [MPGooglePayEnvironment.Sandbox] with a `TEST-` public key, or
+ * [MPGooglePayEnvironment.Production] with the merchant and a production public key.
  */
 fun MercadoPagoSDK.Companion.googlePay(
-    type: MPGooglePayType,
-    merchant: MPGooglePayMerchant? = null,
-): MercadoPagoGooglePay.Builder = MercadoPagoGooglePay.Builder(type, merchant)
+    environment: MPGooglePayEnvironment,
+): MercadoPagoGooglePay.Builder = MercadoPagoGooglePay.Builder(environment)
