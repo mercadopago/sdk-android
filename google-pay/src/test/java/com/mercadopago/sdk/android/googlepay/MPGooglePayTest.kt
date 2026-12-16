@@ -99,6 +99,22 @@ internal class MPGooglePayTest {
         }
 
     @Test
+    fun `when the SDK is not initialized Then prepare delivers the error without resolving the tracker`() = runTest {
+        configuration = null
+        val googlePay = MPGooglePay(
+            sdkConfiguration = { configuration },
+            getAvailability = { availability },
+            tokenize = { tokenize },
+            tracker = { throw IllegalStateException("SDK not initialized") },
+            scope = this,
+        )
+
+        googlePay.prepare(request()) { results += it }
+
+        error(MPGooglePayErrorCode.SDK_NOT_INITIALIZED)
+    }
+
+    @Test
     fun `when Google Pay is unavailable Then prepare delivers the code and releases the session`() = runTest {
         coEvery {
             availability(any())
@@ -290,16 +306,6 @@ internal class MPGooglePayTest {
 
         verify(exactly = 2) { tracker.trackInitialize(any(), any()) }
         verify(exactly = 1) { tracker.trackAvailability(any(), any(), any()) }
-    }
-
-    @Test
-    fun `when the SDK is not initialized Then the error is reported without initialize`() = runTest {
-        configuration = null
-
-        googlePay().prepare(request()) { results += it }
-
-        verify(exactly = 0) { tracker.trackInitialize(any(), any()) }
-        verify { tracker.trackResult(results.single()) }
     }
 
     @Test

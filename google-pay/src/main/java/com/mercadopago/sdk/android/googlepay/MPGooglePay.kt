@@ -92,7 +92,7 @@ internal class MPGooglePay(
         session = null
         val configuration = sdkConfiguration()
         if (configuration == null) {
-            callback.deliver(error(MPGooglePayErrorCode.SDK_NOT_INITIALIZED, SDK_MESSAGE))
+            callback(error(MPGooglePayErrorCode.SDK_NOT_INITIALIZED, SDK_MESSAGE))
             return
         }
         val environment = GooglePayEnvironment.fromPublicKey(configuration.publicKey)
