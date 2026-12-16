@@ -109,5 +109,5 @@ dependencies {
     testImplementation(libs.kotlin.mockk)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.compose.test)
-    debugImplementation(libs.androidx.compose.test.manifest)
+    testImplementation(libs.androidx.compose.test.manifest)
 }
