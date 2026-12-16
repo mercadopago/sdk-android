@@ -33,6 +33,10 @@
 -keep class com.mercadopago.sdk.android.googlepay.data.datasource.google.request.** { *; }
 -keep class com.mercadopago.sdk.android.googlepay.data.datasource.google.response.** { *; }
 
+# Melidata event data is serialized by Gson (@SerializedName); without the keep R8 strips the fields and the tracks
+# reach Melidata without their properties in the integrator's release build.
+-keep class com.mercadopago.sdk.android.googlepay.analytics.** { *; }
+
 # Device SDK fingerprint is serialized by Gson in GooglePayTokenizeRequest ("device.fingerprint").
 # Fingerprint nests other domain types, so keep the whole domain package.
 -keep class com.mercadolibre.android.device.sdk.domain.** { *; }
