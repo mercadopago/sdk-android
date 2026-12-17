@@ -49,6 +49,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
                 service.tokenize(
                     any(),
                     match { it["X-Caller-SiteId"] == SITE_ID && it["X-Public-Key"] == PUBLIC_KEY },
+                    PUBLIC_KEY,
                 )
             } returns aTokenizeResponse()
 
@@ -60,7 +61,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
         runTest {
             val body = slot<GooglePayTokenizeRequest>()
             coEvery {
-                service.tokenize(capture(body), match { it["X-Test-Status"] == "APRO" })
+                service.tokenize(capture(body), match { it["X-Test-Status"] == "APRO" }, any())
             } returns aTokenizeResponse()
 
             dataSource().tokenize(params(testStatus = MPGooglePayTestStatus.APPROVED))
@@ -76,7 +77,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
             val bodies = mutableListOf<GooglePayTokenizeRequest>()
             val headers = mutableListOf<Map<String, String>>()
             coEvery {
-                service.tokenize(capture(bodies), capture(headers))
+                service.tokenize(capture(bodies), capture(headers), any())
             } returns aTokenizeResponse()
             val dataSource = dataSource()
 
@@ -92,7 +93,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
         runTest {
             val bodies = mutableListOf<GooglePayTokenizeRequest>()
             coEvery {
-                service.tokenize(capture(bodies), any())
+                service.tokenize(capture(bodies), any(), any())
             } returns aTokenizeResponse()
             val dataSource = GooglePayTokenizeDataSourceImpl(service = service, device = { device })
 
@@ -107,7 +108,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
     fun `when the service answers Then the response is returned unchanged`() =
         runTest {
             val response = aTokenizeResponse()
-            coEvery { service.tokenize(any(), any()) } returns response
+            coEvery { service.tokenize(any(), any(), any()) } returns response
 
             assertSame(response, dataSource().tokenize(params()))
         }
@@ -115,7 +116,7 @@ internal class GooglePayTokenizeDataSourceImplTest {
     @Test
     fun `when the transport fails Then the core transport error response is returned`() =
         runTest {
-            coEvery { service.tokenize(any(), any()) } throws UnknownHostException()
+            coEvery { service.tokenize(any(), any(), any()) } throws UnknownHostException()
 
             val response = dataSource().tokenize(params())
 

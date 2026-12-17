@@ -35,6 +35,7 @@ internal class GooglePayTokenizeDataSourceImpl(
             service.tokenize(
                 body = body,
                 headers = headers,
+                publicKey = params.publicKey,
             )
         }
     }

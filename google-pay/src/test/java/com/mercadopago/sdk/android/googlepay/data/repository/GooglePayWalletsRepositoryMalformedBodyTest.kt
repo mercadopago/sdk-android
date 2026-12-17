@@ -38,7 +38,7 @@ internal class GooglePayWalletsRepositoryMalformedBodyTest {
 
         assertEquals(
             GooglePayWalletsResult.Failure(MPGooglePayErrorCode.WALLETS_FETCH_FAILED),
-            repository().getWallets(),
+            repository().getWallets("TEST-PUBLIC-KEY"),
         )
     }
 
@@ -48,7 +48,7 @@ internal class GooglePayWalletsRepositoryMalformedBodyTest {
 
         assertEquals(
             GooglePayWalletsResult.Failure(MPGooglePayErrorCode.WALLETS_FETCH_FAILED),
-            repository().getWallets(),
+            repository().getWallets("TEST-PUBLIC-KEY"),
         )
     }
 }

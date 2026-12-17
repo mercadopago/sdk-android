@@ -42,13 +42,13 @@ internal class GooglePayTokenizeRepositoryImplTest {
     private fun respond(
         response: Response<ResponseBody>,
     ) {
-        coEvery { service.tokenize(any(), any()) } returns response
+        coEvery { service.tokenize(any(), any(), any()) } returns response
     }
 
     private fun fail(
         error: Throwable,
     ) {
-        coEvery { service.tokenize(any(), any()) } throws error
+        coEvery { service.tokenize(any(), any(), any()) } throws error
     }
 
     private val params = GooglePayTokenizeParams(
@@ -64,7 +64,7 @@ internal class GooglePayTokenizeRepositoryImplTest {
         expected: MPGooglePayErrorCode,
     ) {
         assertEquals(GooglePayTokenizeResult.Failed(expected), tokenize())
-        coVerify(exactly = 1) { service.tokenize(any(), any()) }
+        coVerify(exactly = 1) { service.tokenize(any(), any(), any()) }
     }
 
     @Test
@@ -136,7 +136,7 @@ internal class GooglePayTokenizeRepositoryImplTest {
                 tokenize(),
             )
         }
-        coVerify(exactly = 6) { service.tokenize(any(), any()) }
+        coVerify(exactly = 6) { service.tokenize(any(), any(), any()) }
     }
 
     @Test

@@ -8,5 +8,7 @@ import retrofit2.Response
 internal class GooglePayWalletsDataSourceImpl(
     private val service: GooglePayWalletsService,
 ) : GooglePayWalletsDataSource {
-    override suspend fun getWallets(): Response<List<GooglePayWalletResponse>> = safeApiCall { service.getWallets() }
+    override suspend fun getWallets(
+        publicKey: String,
+    ): Response<List<GooglePayWalletResponse>> = safeApiCall { service.getWallets(publicKey) }
 }

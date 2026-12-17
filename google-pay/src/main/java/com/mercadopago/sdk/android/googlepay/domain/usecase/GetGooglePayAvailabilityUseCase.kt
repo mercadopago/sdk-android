@@ -14,11 +14,12 @@ internal class GetGooglePayAvailabilityUseCase(
 ) {
     suspend operator fun invoke(
         environment: GooglePayEnvironment,
+        publicKey: String,
     ): GooglePayAvailability {
         if (!clientRepository.isGooglePlayServicesAvailable()) {
             return GooglePayAvailability.Unavailable(MPGooglePayErrorCode.GOOGLE_PLAY_SERVICES_UNAVAILABLE)
         }
-        val wallets = walletsRepository.getWallets()
+        val wallets = walletsRepository.getWallets(publicKey)
         return when {
             wallets is GooglePayWalletsResult.Failure -> GooglePayAvailability.Unavailable(wallets.code)
             wallets is GooglePayWalletsResult.Success && wallets.networks.isNotEmpty() ->

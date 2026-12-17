@@ -4,5 +4,7 @@ import com.mercadopago.sdk.android.googlepay.data.remote.response.GooglePayWalle
 import retrofit2.Response
 
 internal interface GooglePayWalletsDataSource {
-    suspend fun getWallets(): Response<List<GooglePayWalletResponse>>
+    suspend fun getWallets(
+        publicKey: String,
+    ): Response<List<GooglePayWalletResponse>>
 }

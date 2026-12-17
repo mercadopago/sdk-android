@@ -11,9 +11,11 @@ import kotlinx.coroutines.CancellationException
 internal class GooglePayWalletsRepositoryImpl(
     private val dataSource: GooglePayWalletsDataSource,
 ) : GooglePayWalletsRepository {
-    override suspend fun getWallets(): GooglePayWalletsResult =
+    override suspend fun getWallets(
+        publicKey: String,
+    ): GooglePayWalletsResult =
         try {
-            dataSource.getWallets().toWalletsResult()
+            dataSource.getWallets(publicKey).toWalletsResult()
         } catch (e: CancellationException) {
             throw e
         } catch (ignored: IllegalStateException) {

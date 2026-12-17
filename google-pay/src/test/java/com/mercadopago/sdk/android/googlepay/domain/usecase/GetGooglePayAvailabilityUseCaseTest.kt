@@ -26,10 +26,10 @@ internal class GetGooglePayAvailabilityUseCaseTest {
     @Before
     fun setUp() {
         every { clientRepository.isGooglePlayServicesAvailable() } returns true
-        coEvery { walletsRepository.getWallets() } returns GooglePayWalletsResult.Success(networks)
+        coEvery { walletsRepository.getWallets(PUBLIC_KEY) } returns GooglePayWalletsResult.Success(networks)
     }
 
-    private suspend fun availability() = useCase(GooglePayEnvironment.TEST)
+    private suspend fun availability() = useCase(GooglePayEnvironment.TEST, PUBLIC_KEY)
 
     private fun readyToPay(
         result: GooglePayReadyToPayResult,
@@ -53,13 +53,13 @@ internal class GetGooglePayAvailabilityUseCaseTest {
             GooglePayAvailability.Unavailable(MPGooglePayErrorCode.GOOGLE_PLAY_SERVICES_UNAVAILABLE),
             availability(),
         )
-        coVerify(exactly = 0) { walletsRepository.getWallets() }
+        coVerify(exactly = 0) { walletsRepository.getWallets(PUBLIC_KEY) }
     }
 
     @Test
     fun `when the wallets fail Then it is unavailable with the wallets code`() = runTest {
         coEvery {
-            walletsRepository.getWallets()
+            walletsRepository.getWallets(PUBLIC_KEY)
         } returns GooglePayWalletsResult.Failure(MPGooglePayErrorCode.WALLET_NOT_ENABLED)
 
         assertEquals(GooglePayAvailability.Unavailable(MPGooglePayErrorCode.WALLET_NOT_ENABLED), availability())
@@ -68,7 +68,7 @@ internal class GetGooglePayAvailabilityUseCaseTest {
 
     @Test
     fun `when the seller has no supported network Then it is unavailable without asking google`() = runTest {
-        coEvery { walletsRepository.getWallets() } returns GooglePayWalletsResult.Success(emptySet())
+        coEvery { walletsRepository.getWallets(PUBLIC_KEY) } returns GooglePayWalletsResult.Success(emptySet())
 
         assertEquals(GooglePayAvailability.Unavailable(MPGooglePayErrorCode.NO_SUPPORTED_NETWORKS), availability())
         coVerify(exactly = 0) { clientRepository.isReadyToPay(any(), any()) }
@@ -89,5 +89,9 @@ internal class GetGooglePayAvailabilityUseCaseTest {
         readyToPay(GooglePayReadyToPayResult.Failed)
 
         assertEquals(GooglePayAvailability.Unavailable(MPGooglePayErrorCode.IS_READY_TO_PAY_FAILED), availability())
+    }
+
+    private companion object {
+        const val PUBLIC_KEY = "TEST-PUBLIC-KEY"
     }
 }

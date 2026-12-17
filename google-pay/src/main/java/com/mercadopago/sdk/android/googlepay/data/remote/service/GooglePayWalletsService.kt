@@ -11,6 +11,7 @@ private const val BRICKS_API = "bricks"
 internal interface GooglePayWalletsService {
     @GET("$BRICKS_API/wallets")
     suspend fun getWallets(
+        @Query("public_key") publicKey: String,
         @Query("product_id") productId: String? = PRODUCT_ID,
     ): Response<List<GooglePayWalletResponse>>
 }

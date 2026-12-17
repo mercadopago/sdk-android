@@ -1,22 +1,23 @@
 package com.mercadopago.sdk.android.googlepay.di
 
-import com.mercadopago.sdk.android.core.di.RetrofitServiceFactory
 import com.mercadopago.sdk.android.googlepay.data.remote.request.GooglePayTokenizePaymentMethodRequest
 import com.mercadopago.sdk.android.googlepay.data.remote.request.GooglePayTokenizeRequest
 import com.mercadopago.sdk.android.googlepay.data.remote.service.GooglePayTokenizeService
 import com.mercadopago.sdk.android.googlepay.data.remote.service.GooglePayWalletsService
 import com.mercadopago.sdk.android.googlepay.data.remote.utils.PRODUCT_ID
 import kotlinx.coroutines.runBlocking
+import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.koin.core.Koin
 import org.koin.dsl.koinApplication
-import org.koin.dsl.module
+import retrofit2.Retrofit
 
 internal class GooglePayNetworkModuleTest {
     private val server = MockWebServer()
@@ -34,10 +35,7 @@ internal class GooglePayNetworkModuleTest {
     private fun koin(): Koin {
         val baseUrl = server.url("/").toString()
         return koinApplication {
-            modules(
-                module { single { RetrofitServiceFactory(publicKey = PUBLIC_KEY, baseUrl = baseUrl) } },
-                provideNetworkModule(),
-            )
+            modules(provideNetworkModule(baseUrl))
         }.koin
     }
 
@@ -50,7 +48,15 @@ internal class GooglePayNetworkModuleTest {
     }
 
     @Test
-    fun `when tokenize is called Then it goes through the core retrofit with its headers`() {
+    fun `when the module is loaded Then the client has no interceptor that logs the body or reads the key store`() {
+        val client = koin().get<Retrofit>(googlePayRetrofit).callFactory() as OkHttpClient
+
+        assertTrue(client.interceptors.isEmpty())
+        assertTrue(client.networkInterceptors.isEmpty())
+    }
+
+    @Test
+    fun `when tokenize is called Then the session public key goes in the query and in the header`() {
         server.enqueue(MockResponse().setBody("{}"))
 
         runBlocking {
@@ -60,6 +66,7 @@ internal class GooglePayNetworkModuleTest {
                     transactionIdentifier = "TRANSACTION",
                     device = null,
                 ),
+                publicKey = PUBLIC_KEY,
                 headers = mapOf(
                     "X-Request-Id" to "REQUEST-ID",
                     "X-Caller-SiteId" to "MLB",

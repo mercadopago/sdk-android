@@ -120,7 +120,7 @@ internal class MPGooglePay(
     ) {
         session = current
         availabilityJob = scope.launch {
-            val availability = getAvailability()(current.environment)
+            val availability = getAvailability()(current.environment, current.publicKey)
             if (session !== current) return@launch
             when (availability) {
                 is GooglePayAvailability.Available -> {

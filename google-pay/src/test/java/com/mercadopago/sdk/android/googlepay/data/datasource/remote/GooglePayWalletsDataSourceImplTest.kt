@@ -22,19 +22,23 @@ internal class GooglePayWalletsDataSourceImplTest {
         runTest {
             val wallets = listOf(GooglePayWalletResponse(code = "google_pay", supportedPaymentMethods = null))
             val response = Response.success(wallets)
-            coEvery { service.getWallets(any()) } returns response
+            coEvery { service.getWallets(PUBLIC_KEY, any()) } returns response
 
-            assertSame(response, dataSource.getWallets())
+            assertSame(response, dataSource.getWallets(PUBLIC_KEY))
         }
 
     @Test
     fun `when the transport fails Then the core transport error response is returned`() =
         runTest {
-            coEvery { service.getWallets(any()) } throws UnknownHostException()
+            coEvery { service.getWallets(PUBLIC_KEY, any()) } throws UnknownHostException()
 
-            val response = dataSource.getWallets()
+            val response = dataSource.getWallets(PUBLIC_KEY)
 
             assertFalse(response.isSuccessful)
             assertTrue(response.errorBody()?.string().orEmpty().contains(NETWORK_ERROR_CODE_NO_INTERNET))
         }
+
+    private companion object {
+        const val PUBLIC_KEY = "TEST-PUBLIC-KEY"
+    }
 }

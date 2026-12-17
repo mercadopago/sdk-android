@@ -43,7 +43,7 @@ internal class MPGooglePayTest {
 
     @Before
     fun setUp() {
-        coEvery { availability(GooglePayEnvironment.TEST) } returns GooglePayAvailability.Available(networks)
+        coEvery { availability(GooglePayEnvironment.TEST, TEST_KEY) } returns GooglePayAvailability.Available(networks)
         coEvery {
             tokenize(any(), GooglePayEnvironment.TEST, "MLB", any(), MPGooglePayTestStatus.APPROVED)
         } returns MPGooglePayResult.Success(token)
@@ -95,7 +95,7 @@ internal class MPGooglePayTest {
             configuration = null
             googlePay().prepare(request()) { results += it }
             error(MPGooglePayErrorCode.SDK_NOT_INITIALIZED)
-            coVerify(exactly = 0) { availability(any()) }
+            coVerify(exactly = 0) { availability(any(), any()) }
         }
 
     @Test
@@ -117,7 +117,7 @@ internal class MPGooglePayTest {
     @Test
     fun `when Google Pay is unavailable Then prepare delivers the code and releases the session`() = runTest {
         coEvery {
-            availability(any())
+            availability(any(), any())
         } returns GooglePayAvailability.Unavailable(MPGooglePayErrorCode.WALLET_NOT_ENABLED)
 
         val googlePay = ready()
@@ -128,7 +128,7 @@ internal class MPGooglePayTest {
 
     @Test
     fun `when prepare is called again Then only the last prepare receives the result`() = runTest {
-        coEvery { availability(any()) } coAnswers {
+        coEvery { availability(any(), any()) } coAnswers {
             delay(DELAY)
             GooglePayAvailability.Available(networks)
         }
@@ -310,7 +310,7 @@ internal class MPGooglePayTest {
 
     @Test
     fun `when Google Pay is unavailable Then the error is reported`() = runTest {
-        coEvery { availability(GooglePayEnvironment.TEST) } returns
+        coEvery { availability(GooglePayEnvironment.TEST, TEST_KEY) } returns
             GooglePayAvailability.Unavailable(MPGooglePayErrorCode.WALLET_NOT_ENABLED)
 
         googlePay().prepare(request()) { results += it }

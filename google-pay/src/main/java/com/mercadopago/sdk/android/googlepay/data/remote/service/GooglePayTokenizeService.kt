@@ -8,6 +8,7 @@ import retrofit2.http.Body
 import retrofit2.http.HeaderMap
 import retrofit2.http.Headers
 import retrofit2.http.POST
+import retrofit2.http.Query
 
 private const val PCI_API = "platforms/pci"
 private const val GOOGLE_PAY = "googlepay"
@@ -19,5 +20,6 @@ internal interface GooglePayTokenizeService {
     suspend fun tokenize(
         @Body body: GooglePayTokenizeRequest,
         @HeaderMap headers: Map<String, String>,
+        @Query("public_key") publicKey: String,
     ): Response<ResponseBody>
 }

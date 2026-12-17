@@ -34,7 +34,7 @@ internal class GooglePayWalletsRepositoryImplTest {
     private fun respond(
         response: Response<List<GooglePayWalletResponse>>,
     ) {
-        coEvery { service.getWallets(any()) } returns response
+        coEvery { service.getWallets(any(), any()) } returns response
     }
 
     private fun wallet(
@@ -49,7 +49,7 @@ internal class GooglePayWalletsRepositoryImplTest {
     ) =
         Response.error<List<GooglePayWalletResponse>>(status, body.toResponseBody("application/json".toMediaType()))
 
-    private suspend fun fetch() = repository.getWallets()
+    private suspend fun fetch() = repository.getWallets("TEST-PUBLIC-KEY")
 
     private fun assertFailure(
         expected: MPGooglePayErrorCode,
@@ -70,7 +70,7 @@ internal class GooglePayWalletsRepositoryImplTest {
             ),
             result,
         )
-        coVerify(exactly = 1) { service.getWallets(any()) }
+        coVerify(exactly = 1) { service.getWallets(any(), any()) }
     }
 
     @Test
@@ -177,21 +177,21 @@ internal class GooglePayWalletsRepositoryImplTest {
 
     @Test
     fun `when the network fails Then wallets fetch failed`() = runTest {
-        coEvery { service.getWallets(any()) } throws SocketTimeoutException("timeout")
+        coEvery { service.getWallets(any(), any()) } throws SocketTimeoutException("timeout")
 
         assertFailure(MPGooglePayErrorCode.WALLETS_FETCH_FAILED, fetch())
     }
 
     @Test
     fun `when parsing fails Then wallets fetch failed`() = runTest {
-        coEvery { service.getWallets(any()) } throws JsonSyntaxException("bad json")
+        coEvery { service.getWallets(any(), any()) } throws JsonSyntaxException("bad json")
 
         assertFailure(MPGooglePayErrorCode.WALLETS_FETCH_FAILED, fetch())
     }
 
     @Test(expected = CancellationException::class)
     fun `when the coroutine is cancelled Then cancellation is not swallowed`() = runTest {
-        coEvery { service.getWallets(any()) } throws CancellationException("cancelled")
+        coEvery { service.getWallets(any(), any()) } throws CancellationException("cancelled")
 
         fetch()
     }

@@ -1,6 +1,5 @@
 package com.mercadopago.sdk.android.googlepay.data.remote.service
 
-import com.mercadopago.sdk.android.core.di.RetrofitServiceFactory
 import com.mercadopago.sdk.android.core.utils.PublicKeyStore
 import com.mercadopago.sdk.android.googlepay.data.remote.utils.PRODUCT_ID
 import com.mercadopago.sdk.android.googlepay.di.provideNetworkModule
@@ -16,7 +15,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.koin.dsl.koinApplication
-import org.koin.dsl.module
 import java.io.IOException
 
 internal class GooglePayWalletsServiceContractTest {
@@ -36,10 +34,7 @@ internal class GooglePayWalletsServiceContractTest {
     private fun service(): GooglePayWalletsService {
         val baseUrl = server.url("/").toString()
         return koinApplication {
-            modules(
-                module { single { RetrofitServiceFactory(publicKey = PUBLIC_KEY, baseUrl = baseUrl) } },
-                provideNetworkModule(),
-            )
+            modules(provideNetworkModule(baseUrl))
         }.koin.get()
     }
 
@@ -47,7 +42,7 @@ internal class GooglePayWalletsServiceContractTest {
     fun `when wallets is requested Then public key and product id travel only in the query`() {
         server.enqueue(MockResponse().setBody("[]"))
 
-        runBlocking { service().getWallets(productId = "PRODUCT") }
+        runBlocking { service().getWallets(publicKey = PUBLIC_KEY, productId = "PRODUCT") }
 
         val request = server.takeRequest()
         assertEquals("GET", request.method)
@@ -61,10 +56,20 @@ internal class GooglePayWalletsServiceContractTest {
     }
 
     @Test
+    fun `when the key store has another key Then the session public key is sent`() {
+        PublicKeyStore.publicKey = "TEST-OTHER-KEY"
+        server.enqueue(MockResponse().setBody("[]"))
+
+        runBlocking { service().getWallets(PUBLIC_KEY) }
+
+        assertEquals(listOf(PUBLIC_KEY), server.takeRequest().requestUrl?.queryParameterValues("public_key"))
+    }
+
+    @Test
     fun `when no product id is given Then the SDK product id is sent`() {
         server.enqueue(MockResponse().setBody("[]"))
 
-        runBlocking { service().getWallets() }
+        runBlocking { service().getWallets(PUBLIC_KEY) }
 
         assertEquals(PRODUCT_ID, server.takeRequest().requestUrl?.queryParameter("product_id"))
     }
@@ -77,7 +82,7 @@ internal class GooglePayWalletsServiceContractTest {
             ),
         )
 
-        val response = runBlocking { service().getWallets("P") }
+        val response = runBlocking { service().getWallets(PUBLIC_KEY, "P") }
 
         val wallet = response.body().orEmpty().single()
         assertEquals("google_pay", wallet.code)
@@ -88,7 +93,7 @@ internal class GooglePayWalletsServiceContractTest {
     fun `when status is an error Then the response is not successful and keeps the status and body`() {
         server.enqueue(MockResponse().setResponseCode(404).setBody("""{"message":"Wallets not found"}"""))
 
-        val response = runBlocking { service().getWallets("P") }
+        val response = runBlocking { service().getWallets(PUBLIC_KEY, "P") }
 
         assertFalse(response.isSuccessful)
         assertEquals(404, response.code())
@@ -99,7 +104,7 @@ internal class GooglePayWalletsServiceContractTest {
     fun `when body is not the expected json Then parsing throws a non network exception`() {
         server.enqueue(MockResponse().setBody("""{"not":"a list"}"""))
 
-        val failure = runCatching { runBlocking { service().getWallets("P") } }.exceptionOrNull()
+        val failure = runCatching { runBlocking { service().getWallets(PUBLIC_KEY, "P") } }.exceptionOrNull()
 
         assertNotNull(failure)
         assertFalse(failure is IOException)
