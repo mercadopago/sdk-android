@@ -16,6 +16,9 @@
 -keep public class com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType$* { public *; }
 -keep public class com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction { public *; }
 -keep public class com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayMerchant { public *; }
+-keep public class com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment { public *; }
+-keep public class com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment$* { public *; }
+-keep public class com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTestStatus { public *; }
 -keep public class com.mercadopago.sdk.android.googlepay.MercadoPagoGooglePay { public *; }
 -keep public class com.mercadopago.sdk.android.googlepay.MercadoPagoGooglePay$Builder { public *; }
 -keep public class com.mercadopago.sdk.android.googlepay.MercadoPagoGooglePayKt { public *; }
