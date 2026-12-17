@@ -15,6 +15,7 @@ import com.mercadopago.sdk.android.example.presentation.coremethods.PaymentExamp
 import com.mercadopago.sdk.android.example.presentation.features.SampleFeaturesScreen
 import com.mercadopago.sdk.android.example.presentation.sdkinitializer.SdkInitializerScreen
 import com.mercadopago.sdk.android.example.presentation.googlepay.GooglePayExampleScreen
+import com.mercadopago.sdk.android.example.presentation.googlepay.GooglePayStoreFlowScreen
 
 @Composable
 internal fun SampleNavHost(
@@ -54,6 +55,9 @@ internal fun SampleNavHost(
         }
         composable<SampleDestination.GooglePay> {
             GooglePayExampleScreen()
+        }
+        composable<SampleDestination.GooglePayStore> {
+            GooglePayStoreFlowScreen()
         }
     }
 }

@@ -22,6 +22,9 @@ internal sealed interface SampleDestination {
 
     @Serializable
     object GooglePay : SampleDestination
+
+    @Serializable
+    object GooglePayStore : SampleDestination
 }
 
 internal fun SampleDestination.isRoute(route: String?): Boolean {

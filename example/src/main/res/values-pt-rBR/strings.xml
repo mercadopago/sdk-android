@@ -1,0 +1,30 @@
+<resources>
+    <string name="google_pay_store_feature_title">Loja Google Pay</string>
+    <string name="google_pay_store_feature_description">Checkout completo de uma loja com Google Pay, no fluxo aprovado para o web: item, resumo, pagamento e comprovante.</string>
+    <string name="google_pay_store_header">Mercado Pago</string>
+    <string name="google_pay_store_step_item">Item</string>
+    <string name="google_pay_store_step_summary">Resumo</string>
+    <string name="google_pay_store_step_payment">Pagamento</string>
+    <string name="google_pay_store_item_title">Camiseta</string>
+    <string name="google_pay_store_item_description">Camiseta 100% algodão sem estampa. Confortável e resistente.</string>
+    <string name="google_pay_store_each">cada</string>
+    <string name="google_pay_store_your_item">Seu item</string>
+    <string name="google_pay_store_buy">Comprar</string>
+    <string name="google_pay_store_order_summary">Resumo do pedido</string>
+    <string name="google_pay_store_quantity">Quantidade</string>
+    <string name="google_pay_store_decrease">Diminuir quantidade</string>
+    <string name="google_pay_store_increase">Aumentar quantidade</string>
+    <string name="google_pay_store_total">Total</string>
+    <string name="google_pay_store_back">Voltar</string>
+    <string name="google_pay_store_go_to_payment">Ir para o pagamento</string>
+    <string name="google_pay_store_payment_method">Forma de pagamento</string>
+    <string name="google_pay_store_order_total">Total do pedido</string>
+    <string name="google_pay_store_approved_title">Pagamento aprovado</string>
+    <string name="google_pay_store_approved_thanks">Obrigado pela sua compra!</string>
+    <string name="google_pay_store_order">Pedido</string>
+    <string name="google_pay_store_item_with_quantity">Camiseta × %1$d</string>
+    <string name="google_pay_store_paid_with">Pago com</string>
+    <string name="google_pay_store_paid_with_value">Google Pay · %1$s</string>
+    <string name="google_pay_store_approved_demo_note">Compra de demonstração com cartão de teste.</string>
+    <string name="google_pay_store_new_purchase">Nova compra</string>
+</resources>
