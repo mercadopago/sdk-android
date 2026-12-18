@@ -12,4 +12,5 @@ import androidx.annotation.RestrictTo
 enum class NativeErrorModule(val value: String) {
     CORE_METHODS("core_methods"),
     CHECKOUT("checkout"),
+    GOOGLE_PAY("google_pay"),
 }
