@@ -11,10 +11,13 @@ data class NativeErrorDeliveryPolicy(
     val coreMethods: NativeErrorDeliveryMode = NativeErrorDeliveryMode.DUAL_WRITE,
     /** Delivery mode used by Checkout operations. */
     val checkout: NativeErrorDeliveryMode = NativeErrorDeliveryMode.DUAL_WRITE,
+    /** Delivery mode used by Google Pay operations. */
+    val googlePay: NativeErrorDeliveryMode = NativeErrorDeliveryMode.OBSERVABILITY_ONLY,
 ) {
     /** Returns the delivery mode configured for [module]. */
     fun modeFor(module: NativeErrorModule): NativeErrorDeliveryMode = when (module) {
         NativeErrorModule.CORE_METHODS -> coreMethods
         NativeErrorModule.CHECKOUT -> checkout
+        NativeErrorModule.GOOGLE_PAY -> googlePay
     }
 }
