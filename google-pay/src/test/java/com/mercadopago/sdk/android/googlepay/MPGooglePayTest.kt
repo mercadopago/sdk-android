@@ -184,9 +184,39 @@ internal class MPGooglePayTest {
         googlePay.prepare(request()) { results += it }
         testScheduler.advanceUntilIdle()
 
-        assertEquals(googlePay.session, googlePay.startPayment())
+        val payment = googlePay.startPayment()
+        assertEquals(googlePay.session, payment)
         assertNull(googlePay.startPayment())
+        assertEquals(payment, googlePay.payment)
     }
+
+    @Test
+    fun `when the button is tapped during tokenize Then the payment is kept and prepare waits for the result`() =
+        runTest {
+            coEvery {
+                tokenize(any(), GooglePayEnvironment.TEST, "MLB", any(), MPGooglePayTestStatus.APPROVED)
+            } coAnswers {
+                delay(DELAY)
+                MPGooglePayResult.Success(token)
+            }
+            val googlePay = paying()
+            val payment = googlePay.payment
+            val next = mutableListOf<MPGooglePayResult>()
+
+            googlePay.onSheetResult(GooglePaySheetResult.Paid(aPaymentDataJson()))
+            testScheduler.runCurrent()
+            assertNull(googlePay.startPayment())
+            googlePay.prepare(request()) { next += it }
+            testScheduler.runCurrent()
+
+            assertEquals(payment, googlePay.payment)
+            assertEquals(emptyList<MPGooglePayResult>(), next)
+
+            testScheduler.advanceUntilIdle()
+
+            assertEquals(MPGooglePayResult.Success(token), results.last())
+            assertEquals(listOf(MPGooglePayResult.Ready), next)
+        }
 
     @Test
     fun `when the payment data arrives twice Then tokenize runs once and success releases the session`() = runTest {

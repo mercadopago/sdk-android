@@ -81,7 +81,7 @@ private fun GooglePayButtonHost(
         },
         onLeft = viewModel::onButtonLeft,
     )
-    GooglePayButtonContent(uiState, options, modifier) { requested = viewModel.onClick() }
+    GooglePayButtonContent(uiState, options, modifier) { if (viewModel.onClick()) requested = true }
 }
 
 @Composable

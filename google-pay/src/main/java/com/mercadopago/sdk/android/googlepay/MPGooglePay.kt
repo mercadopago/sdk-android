@@ -67,8 +67,9 @@ internal class MPGooglePay(
     }
 
     fun startPayment(): GooglePaySession? {
-        val current = session?.takeIf { payment == null && it.networks.isNotEmpty() }
-        payment = current
+        if (payment != null) return null
+        val current = session?.takeIf { it.networks.isNotEmpty() }
+        if (current != null) payment = current
         return current
     }
 
