@@ -37,7 +37,7 @@ internal class MPGooglePayTest {
     private val tokenize = mockk<TokenizeGooglePayUseCase>()
     private val tracker = mockk<GooglePayTracker>(relaxed = true)
     private val networks = setOf(GooglePayCardNetwork.VISA)
-    private val results = mutableListOf<MPGooglePayResult>()
+    private val results = mutableListOf<MPGooglePayResult<*>>()
     private var configuration: GooglePaySdkConfiguration? = GooglePaySdkConfiguration(TEST_KEY, CountryCode.BRA)
     private val token = MPGooglePayToken("TOKEN", "411111", "visa", MPGooglePayCardType.CREDIT_CARD, "Visa •••• 1111")
 
@@ -132,14 +132,14 @@ internal class MPGooglePayTest {
             delay(DELAY)
             GooglePayAvailability.Available(networks)
         }
-        val first = mutableListOf<MPGooglePayResult>()
+        val first = mutableListOf<MPGooglePayResult<*>>()
         val googlePay = googlePay()
 
         googlePay.prepare(request()) { first += it }
         googlePay.prepare(request()) { results += it }
         testScheduler.advanceUntilIdle()
 
-        assertEquals(emptyList<MPGooglePayResult>(), first)
+        assertEquals(emptyList<MPGooglePayResult<*>>(), first)
         assertEquals(listOf(MPGooglePayResult.Ready), results)
     }
 
@@ -179,7 +179,7 @@ internal class MPGooglePayTest {
         assertNull(googlePay.startPayment())
         googlePay.onSheetResult(GooglePaySheetResult.Paid(aPaymentDataJson()))
         googlePay.onSheetResult(GooglePaySheetResult.Cancelled)
-        assertEquals(emptyList<MPGooglePayResult>(), results)
+        assertEquals(emptyList<MPGooglePayResult<*>>(), results)
 
         googlePay.prepare(request()) { results += it }
         testScheduler.advanceUntilIdle()
@@ -201,7 +201,7 @@ internal class MPGooglePayTest {
             }
             val googlePay = paying()
             val payment = googlePay.payment
-            val next = mutableListOf<MPGooglePayResult>()
+            val next = mutableListOf<MPGooglePayResult<*>>()
 
             googlePay.onSheetResult(GooglePaySheetResult.Paid(aPaymentDataJson()))
             testScheduler.runCurrent()
@@ -210,7 +210,7 @@ internal class MPGooglePayTest {
             testScheduler.runCurrent()
 
             assertEquals(payment, googlePay.payment)
-            assertEquals(emptyList<MPGooglePayResult>(), next)
+            assertEquals(emptyList<MPGooglePayResult<*>>(), next)
 
             testScheduler.advanceUntilIdle()
 
@@ -236,11 +236,11 @@ internal class MPGooglePayTest {
     fun `when prepare is called during a payment Then the payment result goes to its screen and prepare runs after`() =
         runTest {
             val googlePay = paying()
-            val next = mutableListOf<MPGooglePayResult>()
+            val next = mutableListOf<MPGooglePayResult<*>>()
 
             googlePay.prepare(request()) { next += it }
             testScheduler.advanceUntilIdle()
-            assertEquals(emptyList<MPGooglePayResult>(), next)
+            assertEquals(emptyList<MPGooglePayResult<*>>(), next)
 
             googlePay.onSheetResult(GooglePaySheetResult.Paid(aPaymentDataJson()))
             testScheduler.advanceUntilIdle()
@@ -253,8 +253,8 @@ internal class MPGooglePayTest {
     fun `when prepare is called again inside the payment callback Then the latest prepare wins over the pending one`() =
         runTest {
             val googlePay = googlePay()
-            val pending = mutableListOf<MPGooglePayResult>()
-            val latest = mutableListOf<MPGooglePayResult>()
+            val pending = mutableListOf<MPGooglePayResult<*>>()
+            val latest = mutableListOf<MPGooglePayResult<*>>()
             googlePay.prepare(request()) { result ->
                 if (result == MPGooglePayResult.Cancelled) googlePay.prepare(request()) { latest += it }
             }
@@ -265,7 +265,7 @@ internal class MPGooglePayTest {
             googlePay.onSheetResult(GooglePaySheetResult.Cancelled)
             testScheduler.advanceUntilIdle()
 
-            assertEquals(emptyList<MPGooglePayResult>(), pending)
+            assertEquals(emptyList<MPGooglePayResult<*>>(), pending)
             assertEquals(listOf(MPGooglePayResult.Ready), latest)
         }
 

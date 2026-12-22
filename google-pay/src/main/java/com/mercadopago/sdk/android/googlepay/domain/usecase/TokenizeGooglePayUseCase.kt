@@ -19,7 +19,7 @@ internal class TokenizeGooglePayUseCase(
         siteId: String,
         publicKey: String,
         testStatus: MPGooglePayTestStatus?,
-    ): MPGooglePayResult {
+    ): MPGooglePayResult<MPGooglePayToken> {
         val params = GooglePayTokenizeParams(
             payload = paymentData.payload,
             siteId = siteId,

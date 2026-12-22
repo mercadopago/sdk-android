@@ -24,6 +24,7 @@ import com.mercadopago.sdk.android.example.R
 import com.mercadopago.sdk.android.example.presentation.theme.MercadoPagoSampleTheme
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayEnvironment
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayResult
+import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayToken
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayTransaction
 import com.mercadopago.sdk.android.googlepay.domain.model.MPGooglePayType
 import com.mercadopago.sdk.android.googlepay.googlePay
@@ -77,12 +78,12 @@ private fun GooglePayField(
     )
 }
 
-private fun MPGooglePayResult.describe(): String =
+private fun MPGooglePayResult<MPGooglePayToken>.describe(): String =
     when (this) {
         MPGooglePayResult.Ready -> "Ready"
         is MPGooglePayResult.Success ->
-            "Success: tokenId=${token.tokenId} bin=${token.bin} paymentMethodId=${token.paymentMethodId} " +
-                "cardType=${token.cardType}"
+            "Success: tokenId=${data.tokenId} bin=${data.bin} paymentMethodId=${data.paymentMethodId} " +
+                "cardType=${data.cardType}"
         is MPGooglePayResult.Error -> "Error: ${error.code} (${error.type}) ${error.message}"
         MPGooglePayResult.Cancelled -> "Cancelled"
     }

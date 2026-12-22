@@ -57,7 +57,7 @@ internal class MPGooglePay(
 
     fun prepare(
         request: GooglePayRequest,
-        callback: (MPGooglePayResult) -> Unit,
+        callback: (MPGooglePayResult<*>) -> Unit,
     ) {
         if (payment != null) {
             pendingPrepare = { start(request, callback) }
@@ -86,7 +86,7 @@ internal class MPGooglePay(
 
     private fun start(
         request: GooglePayRequest,
-        callback: (MPGooglePayResult) -> Unit,
+        callback: (MPGooglePayResult<*>) -> Unit,
     ) {
         prepareCount++
         availabilityJob?.cancel()
@@ -163,7 +163,7 @@ internal class MPGooglePay(
     }
 
     private fun GooglePaySession.finish(
-        result: MPGooglePayResult,
+        result: MPGooglePayResult<*>,
     ) {
         payment = null
         tokenizing = false
@@ -175,8 +175,8 @@ internal class MPGooglePay(
         if (prepareCount == countBeforeDelivery) next?.invoke()
     }
 
-    private fun ((MPGooglePayResult) -> Unit).deliver(
-        result: MPGooglePayResult,
+    private fun ((MPGooglePayResult<*>) -> Unit).deliver(
+        result: MPGooglePayResult<*>,
     ) {
         tracker().trackResult(result)
         invoke(result)

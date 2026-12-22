@@ -33,7 +33,7 @@ internal class GooglePayTracker(
     fun trackExit() = track(metricGooglePayExit())
 
     fun trackResult(
-        result: MPGooglePayResult,
+        result: MPGooglePayResult<*>,
     ) {
         when (result) {
             is MPGooglePayResult.Success -> track(metricGooglePayTokenization())

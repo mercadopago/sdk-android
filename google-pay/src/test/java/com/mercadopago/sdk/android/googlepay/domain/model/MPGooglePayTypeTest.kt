@@ -9,7 +9,7 @@ internal class MPGooglePayTypeTest {
     fun `when the token mode is created Then it carries the transaction`() {
         val transaction = MPGooglePayTransaction(totalPrice = "100.00")
 
-        val type: MPGooglePayType = MPGooglePayType.Token(transaction)
+        val type: MPGooglePayType<MPGooglePayToken> = MPGooglePayType.Token(transaction)
 
         assertEquals(transaction, (type as MPGooglePayType.Token).transaction)
     }

@@ -15,11 +15,11 @@ internal class MPGooglePayResultTest {
 
     @Test
     fun `when the payment is tokenized Then success carries the token`() {
-        val result: MPGooglePayResult = MPGooglePayResult.Success(token)
+        val result: MPGooglePayResult<MPGooglePayToken> = MPGooglePayResult.Success(token)
 
-        assertEquals(token, (result as MPGooglePayResult.Success).token)
-        assertEquals("visa", result.token.paymentMethodId)
-        assertEquals(MPGooglePayCardType.CREDIT_CARD, result.token.cardType)
+        assertEquals(token, (result as MPGooglePayResult.Success).data)
+        assertEquals("visa", result.data.paymentMethodId)
+        assertEquals(MPGooglePayCardType.CREDIT_CARD, result.data.cardType)
     }
 
     @Test

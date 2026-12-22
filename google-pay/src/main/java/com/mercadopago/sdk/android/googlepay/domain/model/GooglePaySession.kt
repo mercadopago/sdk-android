@@ -5,7 +5,7 @@ internal class GooglePaySession(
     val publicKey: String,
     val environment: GooglePayEnvironment,
     val purchase: GooglePayPurchase,
-    val callback: (MPGooglePayResult) -> Unit,
+    val callback: (MPGooglePayResult<*>) -> Unit,
 ) {
     var networks: Set<GooglePayCardNetwork> = emptySet()
 }

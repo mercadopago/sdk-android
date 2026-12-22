@@ -20,7 +20,7 @@ import com.mercadopago.sdk.android.initializer.MercadoPagoSDK
  *     .prepare(MPGooglePayType.Token(MPGooglePayTransaction(totalPrice = "100.00"))) { result ->
  *         when (result) {
  *             MPGooglePayResult.Ready -> showButton()
- *             is MPGooglePayResult.Success -> sendToBackend(result.token)
+ *             is MPGooglePayResult.Success -> sendToBackend(result.data)
  *             is MPGooglePayResult.Error -> handle(result.error)
  *             MPGooglePayResult.Cancelled -> Unit
  *         }
@@ -44,9 +44,9 @@ class MercadoPagoGooglePay internal constructor(
      * [MPGooglePayResult.Error] of type `UNAVAILABLE` (for example [MPGooglePayErrorCode.SDK_NOT_INITIALIZED] or
      * [MPGooglePayErrorCode.INVALID_CONFIGURATION]), and after the button click the payment result.
      */
-    fun prepare(
-        type: MPGooglePayType,
-        callback: (MPGooglePayResult) -> Unit,
+    fun <T> prepare(
+        type: MPGooglePayType<T>,
+        callback: (MPGooglePayResult<T>) -> Unit,
     ) {
         googlePay().prepare(
             GooglePayRequest(
@@ -54,8 +54,10 @@ class MercadoPagoGooglePay internal constructor(
                 merchant = (environment as? MPGooglePayEnvironment.Production)?.merchant,
                 testStatus = (environment as? MPGooglePayEnvironment.Sandbox)?.testStatus,
             ),
-            callback,
-        )
+        ) { result ->
+            @Suppress("UNCHECKED_CAST")
+            callback(result as MPGooglePayResult<T>)
+        }
     }
 
     /**
