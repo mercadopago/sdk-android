@@ -57,12 +57,4 @@ enum class MPGooglePayErrorCode(
 
     /** Timeout or no connection on tokenize. */
     NETWORK_ERROR(PAYMENT),
-
-    /**
-     * Reserved for a payment interrupted because the system closed the app. Not delivered in this version.
-     *
-     * If the system closes the app during the payment, no result reaches the recreated screen: its `prepare`
-     * starts a new check, and the interrupted payment is never retried. Check the payment status in your backend.
-     */
-    FLOW_INTERRUPTED(PAYMENT),
 }

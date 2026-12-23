@@ -28,7 +28,6 @@ internal class GooglePayErrorObservability {
             -> NativeErrorOperation.GOOGLE_PAY_SHEET
             MPGooglePayErrorCode.TOKENIZATION_FAILED,
             MPGooglePayErrorCode.NETWORK_ERROR,
-            MPGooglePayErrorCode.FLOW_INTERRUPTED,
             -> NativeErrorOperation.GOOGLE_PAY_TOKENIZATION
         }
 
@@ -60,6 +59,5 @@ internal class GooglePayErrorObservability {
                 )
             MPGooglePayErrorCode.NETWORK_ERROR ->
                 NativeErrorInput.create(NativeErrorType.REQUEST, NativeErrorEvidenceCode.OFFLINE)
-            MPGooglePayErrorCode.FLOW_INTERRUPTED -> NativeErrorInput.create(NativeErrorType.UNKNOWN)
         }
 }

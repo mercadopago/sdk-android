@@ -83,7 +83,6 @@ internal class GooglePayErrorObservabilityTest {
         assertClassified(
             tokenization,
             NativeErrorCode.OPERATION_FAILED,
-            MPGooglePayErrorCode.FLOW_INTERRUPTED,
         )
     }
 }

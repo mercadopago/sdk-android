@@ -29,7 +29,6 @@ internal class MPGooglePayErrorCodeTest {
             MPGooglePayErrorCode.UNSUPPORTED_CARD_NETWORK,
             MPGooglePayErrorCode.TOKENIZATION_FAILED,
             MPGooglePayErrorCode.NETWORK_ERROR,
-            MPGooglePayErrorCode.FLOW_INTERRUPTED,
         ).forEach { assertEquals(PAYMENT, it.type) }
     }
 }
