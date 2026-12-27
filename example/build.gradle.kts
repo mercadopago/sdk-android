@@ -98,6 +98,7 @@ dependencies {
     implementation(projects.coreMethods)
     implementation(projects.checkout)
     implementation(projects.mpExtended)
+    implementation(projects.googlePay)
     api(platform(libs.koin.bom))
     api(libs.koin.core)
     api(libs.koin.android)

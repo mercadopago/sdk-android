@@ -14,6 +14,7 @@ import com.mercadopago.sdk.android.example.presentation.checkout.CheckoutMenuScr
 import com.mercadopago.sdk.android.example.presentation.coremethods.PaymentExampleScreen
 import com.mercadopago.sdk.android.example.presentation.features.SampleFeaturesScreen
 import com.mercadopago.sdk.android.example.presentation.sdkinitializer.SdkInitializerScreen
+import com.mercadopago.sdk.android.example.presentation.googlepay.GooglePayExampleScreen
 
 @Composable
 internal fun SampleNavHost(
@@ -50,6 +51,9 @@ internal fun SampleNavHost(
         composable<SampleDestination.CheckoutFlow> { backStackEntry ->
             val flow = backStackEntry.toRoute<SampleDestination.CheckoutFlow>()
             CheckoutFlowScreen(type = flow.type)
+        }
+        composable<SampleDestination.GooglePay> {
+            GooglePayExampleScreen()
         }
     }
 }

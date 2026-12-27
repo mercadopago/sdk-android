@@ -19,6 +19,9 @@ internal sealed interface SampleDestination {
 
     @Serializable
     data class CheckoutFlow(val type: String) : SampleDestination
+
+    @Serializable
+    object GooglePay : SampleDestination
 }
 
 internal fun SampleDestination.isRoute(route: String?): Boolean {
