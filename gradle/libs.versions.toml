@@ -20,6 +20,8 @@ paparazzi = "1.3.5"
 playServicesAdsIdentifier = "18.2.0"
 playServicesAuthApiPhone = "18.2.0"
 playServicesLocation = "21.3.0"
+playServicesWallet = "19.4.0"
+composePayButton = "1.0.0"
 sdk = "4.0.1"
 showkase = "1.0.4"
 googleKsp = "2.0.21-1.0.25"
@@ -76,6 +78,9 @@ device-sdk = { module = "com.mercadolibre.android.device:sdk", version.ref = "sd
 play-services-ads-identifier = { module = "com.google.android.gms:play-services-ads-identifier", version.ref = "playServicesAdsIdentifier" }
 play-services-auth-api-phone = { module = "com.google.android.gms:play-services-auth-api-phone", version.ref = "playServicesAuthApiPhone" }
 play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
+play-services-wallet = { module = "com.google.android.gms:play-services-wallet", version.ref = "playServicesWallet" }
+compose-pay-button = { module = "com.google.pay.button:compose-pay-button", version.ref = "composePayButton" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 showkase = { group = "com.airbnb.android", name = "showkase", version.ref = "showkase" }
 showkase-annotation = { group = "com.airbnb.android", name = "showkase-annotation", version.ref = "showkase" }
 showkase-processor = { group = "com.airbnb.android", name = "showkase-processor", version.ref = "showkase" }

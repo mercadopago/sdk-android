@@ -16,6 +16,7 @@ import java.util.UUID
 
 private const val VIEW = "view"
 private const val EVENT = "event"
+private const val SHOW = "show"
 private const val BUSINESS = "mercadopago"
 private const val PLATFORM = "/mobile/android"
 
@@ -28,10 +29,7 @@ internal fun Metric.toRequest(
     tracks = listOf(
         TrackRequest(
             path = path,
-            type = when (type) {
-                TrackType.VIEW -> VIEW
-                TrackType.EVENT -> EVENT
-            },
+            type = type.toRemoteType(),
             id = UUID.randomUUID().toString(),
             userTime = Calendar.getInstance().timeInMillis.toString(),
             eventData = data,
@@ -53,3 +51,10 @@ internal fun Metric.toRequest(
         )
     )
 )
+
+internal fun TrackType.toRemoteType(): String =
+    when (this) {
+        TrackType.VIEW -> VIEW
+        TrackType.EVENT -> EVENT
+        TrackType.SHOW -> SHOW
+    }

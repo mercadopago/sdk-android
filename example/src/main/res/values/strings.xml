@@ -17,4 +17,11 @@
     <string name="card_transaction_feature_description">Demonstrates MPCheckoutType.CardTransaction, which processes a card payment linked to an existing order.</string>
     <string name="payment_feature_title">Payment</string>
     <string name="payment_feature_description">Demonstrates MPCheckoutType.Payment, the full payment flow with method selection, installments and order processing.</string>
+    <string name="google_pay_feature_title">Google Pay</string>
+    <string name="google_pay_feature_description">Google Pay in token mode: prepare the screen, show the official Google Pay button and receive a single-use card token.</string>
+    <string name="google_pay_total_price">Total price</string>
+    <string name="google_pay_merchant_id">Merchant id (required with a production key)</string>
+    <string name="google_pay_merchant_name">Merchant name (required with a production key)</string>
+    <string name="google_pay_test_status">Test status (TEST- keys)</string>
+    <string name="google_pay_prepare">Prepare</string>
 </resources>
