@@ -14,7 +14,10 @@ internal data class GenerateCardTokenParams(
     val device: Device? = null,
     val session: String? = null,
     val sdkVersion: String? = null,
-)
+    val securityCodeLength: Int? = null,
+) {
+    override fun toString(): String = "GenerateCardTokenParams(***)"
+}
 
 internal data class BuyerIdentificationParam(
     val name: String?,

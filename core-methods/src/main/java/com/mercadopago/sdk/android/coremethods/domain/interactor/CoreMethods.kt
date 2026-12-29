@@ -27,6 +27,7 @@ import com.mercadopago.sdk.android.coremethods.domain.model.Installment
 import com.mercadopago.sdk.android.coremethods.domain.model.PaymentMethod
 import com.mercadopago.sdk.android.coremethods.domain.model.ProcessingMode
 import com.mercadopago.sdk.android.coremethods.domain.model.ResultError
+import com.mercadopago.sdk.android.coremethods.domain.repository.FeatureFlagRepository
 import com.mercadopago.sdk.android.coremethods.domain.usecase.GenerateCardIdTokenUseCase
 import com.mercadopago.sdk.android.coremethods.domain.usecase.GenerateCardTokenPCIUseCase
 import com.mercadopago.sdk.android.coremethods.domain.usecase.GenerateCardTokenUseCase
@@ -652,6 +653,7 @@ class CoreMethods internal constructor(
                     koin = CoreMethodsModulesProvider().koinApp,
                 ).also {
                     instance = it
+                    it.koin.get<FeatureFlagRepository>().prefetch()
                 }
             }
         }
